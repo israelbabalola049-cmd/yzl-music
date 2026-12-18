@@ -6,6 +6,8 @@ contextBridge.exposeInMainWorld('api', {
   pickImage: () => ipcRenderer.invoke('pick-image'),
   switchMode: mode => ipcRenderer.invoke('switch-mode', mode),
   artistInfo: name => ipcRenderer.invoke('artist-info', name),
+  albumInfo: (artist, album) => ipcRenderer.invoke('album-info', artist, album),
+  winCtl: what => ipcRenderer.send('win-ctl', what),
   openLink: url => ipcRenderer.invoke('open-link', url),
   setChrome: color => ipcRenderer.send('set-chrome', color),
   // miniplayer: the player window uses these ...

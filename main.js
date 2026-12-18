@@ -246,6 +246,11 @@ function openMini() {
     if (alive(mainWin)) { mainWin.show(); mainWin.focus(); mainWin.webContents.send('mini-closed'); }
   });
 }
+// the app draws its own window buttons
+ipcMain.on('win-ctl', (e, what) => {
+  const w = BrowserWindow.fromWebContents(e.sender); if (!w) return;
+  if (what === 'min') w.minimize(); else if (what === 'close') w.close(); else if (w.isMaximized()) w.unmaximize(); else w.maximize();
+});
 ipcMain.on('set-chrome', (e, color) => { if (alive(mainWin) && /^#[0-9a-f]{6}$/i.test(color) && mainWin.setTitleBarOverlay) { try { mainWin.setTitleBarOverlay({ color: '#00000000', symbolColor: '#ffffff', height: 36 }); } catch {} } });
 ipcMain.handle('mini-open', (e, state) => { miniLast = state; syncPlaying(state); openMini(); });
 ipcMain.on('mini-state', (e, st) => {
@@ -303,7 +308,6 @@ function createWindow() {
     icon: APP_ICON,
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: '#00000000', symbolColor: '#ffffff', height: 36 },   // transparent: the window buttons float over the page, no coloured strip
     webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false }
   });
   mainWin = win;
@@ -329,6 +333,16 @@ ipcMain.handle('load-saved', async () => {
 // switch the whole window between the normal player and the DJ page
 ipcMain.handle('switch-mode', (e, mode) => { const w = BrowserWindow.fromWebContents(e.sender); if (w) w.loadFile(mode === 'dj' ? 'disc-jockey.html' : 'index.html'); });
 
+// release date + genre for an album, from Apple's free iTunes Search API
+ipcMain.handle('album-info', async (e, artist, album) => {
+  try {
+    const res = await fetch('https://itunes.apple.com/search?entity=album&limit=10&term=' + encodeURIComponent(artist + ' ' + album));
+    if (!res.ok) return null;
+    const n = s => String(s || '').toLowerCase().replace(/ - (single|ep)$/, '').replace(/[^a-z0-9]+/g, '');
+    const hit = (await res.json()).results.find(r => n(r.collectionName) === n(album) && n(r.artistName).includes(n(artist)));
+    return hit ? { date: (hit.releaseDate || '').slice(0, 10), genre: hit.primaryGenreName || '' } : { date: '', genre: '' };
+  } catch { return null; }
+});
 ipcMain.handle('get-cover', (e, file) => coverFor(file));
 
 // Used for both "change artist photo" and "change song cover" - user picks any image

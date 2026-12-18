@@ -473,6 +473,167 @@
 
   /* ---------- miniplayer button in the player bar ---------- */
   #miniBtn svg { width:19px; height:19px; }
+
+  /* v0.7.1 */
+  #simList { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; }
+  #simList > .simart { flex:1 0 150px; max-width:220px; flex-direction:column; text-align:center; }
+  ::-webkit-scrollbar { width:14px; height:14px; }
+  .content::-webkit-scrollbar-track, .list::-webkit-scrollbar-track { margin:14px 0; }
+
+  /* v0.7.1 welcome card */
+  .ftitle { line-height:1.28; padding-bottom:2px; }
+  .fartist b { line-height:1.5; }
+  #featBox { top:calc(50% - 4px); }
+  .feat.photo #featBox { top:0; }
+  .feat.photo .featpic::after { background:linear-gradient(90deg,rgba(74,14,34,.5),transparent 30%,transparent 70%,rgba(74,14,34,.5)),rgba(6,8,13,.5); box-shadow:inset 0 0 80px 28px rgba(6,8,13,.92); }
+  .fnav { gap:7px; right:18px; }
+  .fnav .fdot { position:relative; overflow:hidden; width:3px; height:14px; border-radius:3px; background:#ffffff40; }
+  .fnav .fdot::before { content:''; position:absolute; inset:0 -6px; }
+  .fnav .fdot.on { height:34px; }
+  .fnav .fdot.on::after { content:''; position:absolute; left:0; top:0; width:100%; height:100%; background:#fff; transform-origin:top; animation:ffill 9s linear forwards; }
+  .feat:hover .fdot.on::after { animation-play-state:paused; }
+  @keyframes ffill { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  .fnav .fchev { opacity:0; transition:opacity .2s; }
+  .feat:hover .fchev, .fchev:focus-visible { opacity:1; }
+
+  .sep { border:0; border-top:1px solid #ffffff1c; margin:24px 0 0; width:100%; }
+  .hwrap { position:relative; }
+  .homebox .hrow { scrollbar-width:none; } .homebox .hrow::-webkit-scrollbar { display:none; }
+  .harrow { position:absolute; top:40%; width:38px; height:38px; border-radius:50%; border:1px solid #ffffff22; background:#10141dee; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .harrow.l { left:4px; } .harrow.r { right:4px; }
+  .hwrap.canL:hover .harrow.l, .hwrap.canR:hover .harrow.r { opacity:1; pointer-events:auto; }
+  .ahero { margin-top:-8px; }
+
+  /* v0.7.1 polish */
+  .feat.photo .featpic::after { background:linear-gradient(90deg,#000d,#14151899 22%,transparent 45%,transparent 60%,#14151899 80%,#000d),#0006; box-shadow:inset 0 0 80px 24px #000e; }
+  .content.ishome { margin-right:calc(-1 * var(--gap)); }
+  .content.ishome::-webkit-scrollbar { width:var(--gap); }
+  /* cut-off tiles fade out */
+  .hwrap.canL .hrow, .relrow.canL { -webkit-mask-image:linear-gradient(90deg,transparent,#000 90px); }
+  .hwrap.canR .hrow, .relrow.canR { -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent); }
+  .hwrap.canL.canR .hrow, .relrow.canL.canR { -webkit-mask-image:linear-gradient(90deg,transparent,#000 90px,#000 calc(100% - 90px),transparent); }
+  /* album and playlist headers */
+  .hcard h1 { font-size:clamp(34px,4.5vw,56px); line-height:1.15; margin:2px 0 4px; }
+  .hcard .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .hcard .btns .btn { height:42px; padding:0 20px; }
+
+  /* title strip: window buttons get their own row, every panel starts under it */
+  .right .inner { padding-top:18px; }
+  .hcard { align-items:center; }
+  .feat.photo .featpic::after { background:linear-gradient(90deg,rgb(11,14,21),rgba(11,14,21,.55) 25%,transparent 45%,transparent 62%,rgba(11,14,21,.55) 80%,rgb(11,14,21)),rgba(11,14,21,.35); box-shadow:inset 0 -60px 60px -20px rgb(11,14,21); }
+  .chevbtn, .harrow { border-radius:10px; background:transparent; border:1px solid #ffffff2e; }
+  .chevbtn:hover:not(:disabled), .harrow:hover { background:#ffffff14; }
+  .relrow { gap:6px; }
+  .relrow.canL { -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px); }
+  .relrow.canR { -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent); }
+  .relrow.canL.canR { -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent); }
+  .content.ishome::-webkit-scrollbar, .content.isartist::-webkit-scrollbar { width:14px; }
+  .content.isartist { border:0; background:none; margin-right:calc(-1 * var(--gap)); padding:0 14px 30px 30px; }
+  .content.isartist { padding:0; }
+  .acard { border:1px solid var(--border); border-radius:var(--r); overflow:clip; padding:0 30px 30px; background:var(--bg); }
+  .content.isartist .ahero { margin:0 -30px; border-radius:0; }
+  /* only the window-button corner is kept free */
+  .right { padding-top:26px; }
+  .app:not(.showRight) .content { margin-top:26px; }
+  .hcard .hinfo { min-width:0; flex:1; }
+  .hcard h1 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .dhead { align-items:center; margin:10px 0 26px; padding:22px; border-radius:16px; background:#ffffff0d; }
+  .content .secthead[style*="margin-top:40px"] { border-top:1px solid #ffffff1c; padding-top:24px; margin-top:30px !important; }
+  /* every page: one card inside, scrollbar outside it (Home already has its own cards) */
+  .content:not(.ishome) { border:0; background:none; padding:0; margin-right:calc(-1 * var(--gap)); }
+  .content:not(.ishome)::-webkit-scrollbar { width:14px; }
+  .content:not(.ishome) > .acard { min-height:100%; box-sizing:border-box; padding:8px 30px 30px; }
+  .content.isartist > .acard { padding-top:0; }
+  .content.isartist .ahero { margin:0 -30px; border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; clip-path:inset(0 round calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0); }
+  .ahero::after { box-shadow:inset 22px 22px 34px -18px rgb(11,14,21); border-radius:inherit; }
+  /* right panel: full height, window buttons sit in its empty top row, nothing scrolls */
+  .right { padding-top:0; margin-top:calc(-1 * var(--gap)); }
+  .right .inner { display:flex; flex-direction:column; overflow:hidden; padding:46px 18px 8px; border-top:0; border-radius:0; }
+  .right .inner > * { flex:none; }
+  .right .rhead { height:auto; margin-bottom:12px; }
+  .right .inner .cover.big { width:clamp(150px, calc(100vh - 470px), 252px); height:auto; aspect-ratio:1; align-self:center; }
+  .right .rt { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .right .upn[hidden] { display:none; }
+
+  .winbtns { position:fixed; top:18px; right:18px; z-index:20; display:flex; gap:4px; -webkit-app-region:no-drag; }
+  .winbtns button { width:30px; height:28px; border:0; border-radius:8px; background:transparent; color:#c9cdd8; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .winbtns button:hover { background:#ffffff1c; } .winbtns button[data-w=close]:hover { background:#c42b1c; color:#fff; }
+  .winbtns svg { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.2; }
+  .right { margin-top:0; padding-top:0; }
+  .right .inner { border-top:1px solid var(--border); border-radius:var(--r) var(--r) 0 0; padding-top:46px; }
+  .app:not(.showRight) .content { margin-top:0; }
+  .content.isartist .ahero::after { background:radial-gradient(circle at 0 0,rgb(11,14,21) 0,rgba(11,14,21,.85) 30px,transparent 110px),linear-gradient(90deg,rgba(11,14,21,.9),rgba(11,14,21,.55) 45%,rgba(11,14,21,.22)),linear-gradient(180deg,rgba(11,14,21,0) 55%,#0b0e15); }
+  .content.isartist > .acard { border-top-color:transparent; }
+  .dhead { padding:32px; gap:32px; min-height:290px; }
+  .dhead .cover { width:224px; height:224px; }
+  .dhead h1 { font-size:56px; }
+  .dhead .btns .btn { height:44px; padding:0 20px; }
+  .dhead .btns .btn.ghost, .hcard .btns .btn.ghost { background:linear-gradient(180deg,#ffffff24,#ffffff0a); border:1px solid #ffffff30; backdrop-filter:blur(14px); box-shadow:inset 0 1px 0 #ffffff26,0 6px 16px #0004; }
+  .dhead .btns .btn.ghost:hover, .hcard .btns .btn.ghost:hover { background:#ffffff30; }
+
+  /* artist banner: no dark corner, only a soft even tint and the bottom fade */
+  .content.isartist .ahero::after { background:linear-gradient(180deg,rgba(11,14,21,0) 45%,#0b0e15),linear-gradient(90deg,rgba(11,14,21,.3),rgba(11,14,21,.22)); box-shadow:none; }
+  .content.isartist .ahero h1, .content.isartist .ahero p, .content.isartist .ahero div { text-shadow:0 1px 3px #000c,0 0 18px #000a; }
+  /* glass buttons: stay still, a shine swipes across on hover */
+  .dhead .btns .btn.ghost, .hcard .btns .btn.ghost { position:relative; overflow:hidden; transition:background .2s; }
+  .dhead .btns .btn.ghost:hover, .dhead .btns .btn.ghost:active, .hcard .btns .btn.ghost:hover, .hcard .btns .btn.ghost:active { transform:none; animation:none; }
+  .dhead .btns .btn.ghost::after, .hcard .btns .btn.ghost::after { content:''; position:absolute; inset:0; left:0; width:100%; height:100%; background:linear-gradient(105deg,transparent 35%,#ffffff55 50%,transparent 65%); transform:translateX(-110%); pointer-events:none; opacity:1; }
+  .dhead .btns .btn.ghost:hover::after, .hcard .btns .btn.ghost:hover::after { transform:translateX(110%); transition:transform .6s ease; }
+  /* header buttons never wrap, they get smaller */
+  .dhead > div:last-child, .hcard .hinfo { min-width:0; flex:1; container-type:inline-size; }
+  .dhead .btns, .hcard .btns { flex-wrap:nowrap; gap:clamp(5px,1.6cqw,10px); }
+  .dhead .btns .btn, .hcard .btns .btn { white-space:nowrap; flex:0 1 auto; min-width:0; padding:0 clamp(8px,3cqw,20px); font-size:clamp(11px,2.7cqw,14px); gap:clamp(3px,1cqw,8px); }
+  .right .upn { padding:4px 7px; }
+
+  .content.isartist .ahero h1, .content.isartist .ahero p, .content.isartist .ahero div { text-shadow:none; }
+  .dhead .btns .btn.ghost:hover::after, .hcard .btns .btn.ghost:hover::after { transition:transform 1.3s ease-in-out; }
+  .dhead .btns .btn.ghost::after, .hcard .btns .btn.ghost::after { background:linear-gradient(105deg,transparent 25%,#ffffff26 50%,transparent 75%); }
+  .right .inner .cover.big { width:100%; max-width:252px; }
+  .right .inner { padding-bottom:4px; } .right .rhead { margin-bottom:8px; }
+  .right .rt { font-size:16px; -webkit-line-clamp:1; margin-top:8px; }
+  .right .upn { padding:2px 6px; font-size:12px; } .right .upn .cover, .right .upn img { width:30px; height:30px; }
+  .right .inner h3, .right .inner .secthead { margin:6px 0 2px; }
+  .dhead { container-type:inline-size; }
+  @container (max-width:640px) {
+    .dhead .cover { width:150px; height:150px; }
+    .dhead h1 { font-size:36px; }
+    .dhead .btns .btn.ghost { font-size:0; gap:0; width:42px; padding:0; justify-content:center; flex:none; }
+    .dhead .btns .btn.ghost:not(:has(svg))::before { content:'✕'; font-size:14px; }
+  }
+
+  /* now playing: title shares the window-button row, rows get full size */
+  .right .inner { padding:max(0px, calc(17px - var(--gap))) 18px 8px; }
+  .right .rhead { height:28px; margin:0 0 12px; display:flex; align-items:center; }
+  .right .inner .cover.big { width:clamp(130px, calc(100vh - 480px), 254px); max-width:100%; }
+  .right .rt { margin-top:12px; font-size:18px; }
+  .right .rsec { margin:14px 0 4px; }
+  .right .upn { padding:6px 7px; font-size:13px; }
+  .right .upn .cover, .right .upn img { width:40px; height:40px; }
+
+  .hcard h1 { line-height:1.3; padding-bottom:6px; }
+  #editExtraType { background:#ffffff12; color:inherit; border:1px solid #ffffff22; border-radius:10px; padding:0 8px; }
+
+  /* right panel: bigger "Now playing", a little lower than the window buttons */
+  .right .inner { padding-top:22px; }
+  .right .rhead, .right .rhead * { font-size:21px; }
+  .right .rhead { height:auto; margin:8px 0 20px; }
+  .right .inner .cover.big { width:clamp(130px, calc(100vh - 500px), 254px); }
+  /* bigger, light window buttons, level with "Now playing" */
+  .winbtns { top:22px; gap:6px; }
+  .winbtns button { width:36px; height:32px; background:#e9ecf2; color:#141824; border-radius:10px; }
+  .winbtns button:hover { background:#fff; }
+  .winbtns svg { width:14px; height:14px; stroke-width:1.6; }
+  .right .inner { padding-top:11px; }
+  .right .rhead { height:32px; margin:0 0 26px; display:flex; align-items:center; }
+  .winbtns button { background:transparent; color:#c9cdd8; }
+  .winbtns button:hover { background:#ffffff1c; } .winbtns button[data-w=close]:hover { background:#c42b1c; color:#fff; }
+  .right .inner .cover.big { width:100%; max-width:none; aspect-ratio:auto; align-self:stretch; flex:none; height:clamp(160px, calc(100vh - 470px), 290px); background-size:cover; background-position:center; }
+  .right .inner .cover.big img { width:100%; height:100%; object-fit:cover; }
+  .right .rhead { margin-bottom:12px; }
+  /* scrollbars stay hidden until the cursor is near them */
+  *:not(.sbnear)::-webkit-scrollbar-thumb { background:transparent !important; }
+  .right .rhead, .right .rhead * { font-size:18px; }
 </style>
 </head>
 <body>
@@ -639,7 +800,7 @@ function applyOverride(raw, i) {
     if (ao.type) albumType = ao.type;
   }
   return { ...raw, id: i, title: o.title || raw.title, artist, album, year,
-    artists: splitArtists(artist), coverOverride: cover, albumType };
+    artists: splitArtists(artist), coverOverride: cover, albumType, extraRelease: ('extra' in o ? o.extra : o.also && o.also[0]) || null };
 }
 // Finds the original (pre-rename) tag album name for a song, so an album edit always lands
 // on the same stored entry even if it's already been renamed once before.
@@ -681,6 +842,7 @@ function saveOverride(song, patch) {
   for (const k of ['title', 'artist', 'album']) if (patch[k]) clean[k] = patch[k];
   if (patch.year != null) clean.year = patch.year;
   if (patch.cover) clean.cover = patch.cover;
+  if ('extra' in patch) clean.extra = patch.extra;
   overrides[song.path] = Object.assign({}, overrides[song.path], clean);
   save('overrides', overrides);
   buildLibrary(false);
@@ -812,6 +974,7 @@ function renderSidePlaylists() {
 function render() {
   renderSidePlaylists();
   $('content').classList.toggle('ishome', view.name === 'home' && songs.length > 0);
+  $('content').classList.toggle('isartist', view.name === 'artist');
   if (!songs.length && view.name !== 'settings') { renderNoFolder(); return; }
   ({ home: viewHome, songs: viewSongs, artists: viewArtists, artist: viewArtist, playlists: viewPlaylists, playlist: viewPlaylist, mix: viewMix, queue: viewQueue, settings: viewSettings, album: viewAlbum })[view.name]();
   hydrate($('content')); markActive();
@@ -827,7 +990,7 @@ function rowHTML(s, n, remove = false, gi = n, hideAlb = false, o = {}) {
     ${coverHTML([s.id], s.album)}
     <div style="min-width:0"><div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)}</div></div>
     <div class="alb">${hideAlb ? '' : esc(s.album)}</div>
-    <button class="act" data-act="${act}" title="${title}">${ic(act === 'remove' ? 'x' : 'plus', 18)}</button>
+    <button class="act" data-act="${act}" title="${title}">${ic(act === 'remove' ? 'x' : act === 'add' ? 'more' : 'plus', 18)}</button>
   </div>`;
 }
 const colHead = () => `<div class="colhead"><span style="text-align:center">#</span><span></span><span>Title</span><span>Album</span><span></span></div>`;
@@ -836,7 +999,7 @@ function cardHTML(s, sec, i) {
 }
 function artistCardHTML(name) {
   const list = artistMap.get(name);
-  const photo = artistPhotos[name] && artistPhotos[name].avatar;
+  const photo = (artistPhotos[name] && artistPhotos[name].avatar) || load('autoPhotos', {})[name];
   const cov = photo ? `<div class="cover" style="background-image:url('${photo}')"></div>` : coverHTML(list.slice(0, 4).map(s => s.id), name, '', 'user');
   return `<div class="card round" data-artist="${esc(name)}">${cov}<div class="ct">${esc(name)}</div><div class="cs">${plural(list.length, 'song')}</div></div>`;
 }
@@ -896,7 +1059,7 @@ function viewMix() {
     <div class="dhead">${plCoverHTML(p, list)}
       <div><div class="kind">Made for you</div><h1>${esc(p.name)}</h1><div class="muted">${esc(p.sub || '')}${p.sub ? ' \u2022 ' : ''}${plural(list.length, 'song')}</div>
       <div class="btns">${list.length ? `<button class="btn" id="playAll">${ic('play', 18)} Play</button><button class="btn ghost" id="shufflePlay">${ic('shuffle', 16)} Shuffle</button>` : ''}<button class="btn ghost" id="mixReshuffle">${ic('refresh', 16)} Reshuffle</button><button class="btn ghost" id="plAdd">${ic('plus', 16)} Add songs</button><button class="btn ghost" id="mixSave">${ic('list', 16)} Save to my playlists</button></div></div></div>
-    ${list.length ? colHead() + list.map((x, i) => rowHTML(x, i, true, i, false, { drag: true })).join('') : `<div class="empty">Nothing in here. Hit Reshuffle for a fresh batch.</div>`}`;
+    ${list.length ? list.map((x, i) => rowHTML(x, i, true, i, false, { drag: true })).join('') : `<div class="empty">Nothing in here. Hit Reshuffle for a fresh batch.</div>`}`;
 }
 
 /* ---------- views ---------- */
@@ -977,13 +1140,13 @@ function showFeat(i) {
 let featRz = null;
 window.addEventListener('resize', () => { clearTimeout(featRz); featRz = setTimeout(() => { if ($('feat') && feat.list.length) paintFeatImg(feat.i); }, 200); });
 function startFeatTimer() {
-  clearInterval(feat.timer);
-  feat.timer = setInterval(() => {
-    const el = $('feat'); if (!el || view.name !== 'home') { clearInterval(feat.timer); return; }
-    if (el.matches(':hover') || feat.list.length < 2) return;
-    showFeat((feat.i + 1) % feat.list.length);
-  }, 9000);
+  // restart the fill on the current line; when it's full, the card moves on (hovering pauses both)
+  const d = document.querySelector('.fdot.on'); if (!d) return;
+  d.classList.remove('on'); void d.offsetWidth; d.classList.add('on');
 }
+document.addEventListener('animationend', e => {
+  if (e.animationName === 'ffill' && view.name === 'home' && feat.list.length > 1) showFeat((feat.i + 1) % feat.list.length);
+});
 const homeGreeting = (() => {
   const h = new Date().getHours();
   const pool = ['Hi, {n}', "What's good, {n}", 'Welcome back, {n}', 'Hey {n}', 'Good to see you, {n}'];
@@ -1037,9 +1200,9 @@ function fillMonth() {
   const oldest = playLog.length ? playLog.reduce((t, e) => Math.min(t, e.t), Infinity) : Date.now();
   const canBack = monthRange(homeMonth + 1)[1].getTime() > oldest;
   el.innerHTML = `
-    <div class="panel"><div class="secthead"><h2>Your top artists</h2><div class="mnav"><button class="chevbtn" data-mo="1" ${canBack ? '' : 'disabled'} title="Earlier month">${ic('chevL', 16)}</button><b>${m.label}</b><button class="chevbtn" data-mo="-1" ${homeMonth ? '' : 'disabled'} title="Later month">${ic('chevR', 16)}</button></div></div>
+    <hr class="sep"><div class="panel"><div class="secthead"><h2>Your top artists</h2><div class="mnav"><button class="chevbtn" data-mo="1" ${canBack ? '' : 'disabled'} title="Earlier month">${ic('chevL', 16)}</button><b>${m.label}</b><button class="chevbtn" data-mo="-1" ${homeMonth ? '' : 'disabled'} title="Later month">${ic('chevR', 16)}</button></div></div>
       ${m.artists.length ? `<div class="rank">${m.artists.map(rankArtistHTML).join('')}</div>` : `<div class="rkempty">No listening in ${m.label} yet.</div>`}</div>
-    <div class="panel"><div class="secthead"><h2>On repeat</h2><span>${m.label}</span></div>
+    <hr class="sep"><div class="panel"><div class="secthead"><h2>On repeat</h2><span>${m.label}</span></div>
       ${m.rep.length ? `<div class="rank">${m.rep.map(rankSongHTML).join('')}</div>` : `<div class="rkempty">Songs you play a lot will show up here.</div>`}</div>`;
   hydrate(el);
 }
@@ -1115,7 +1278,7 @@ function viewHome() {
       ${wk.plays < 3 ? '<div class="wknote">Your week fills in as you listen.</div>' : ''}</div></div>
 
     ${cards.length ? `<div class="panel"><div class="secthead"><h2>Made for you</h2></div><div class="hrow">${cards.map(cardHTMLMix).join('')}</div></div>` : ''}
-    ${rec.length ? `<div class="panel"><div class="secthead"><h2>Jump back in</h2></div><div class="hrow">${rec.map((x, i) => cardHTML(x, 'recent', i)).join('')}</div></div>` : ''}
+    ${rec.length ? `<div class="panel"><div class="secthead"><h2>Jump back in</h2></div><div class="hrow">${lostCard()}${rec.map((x, i) => cardHTML(x, 'recent', i)).join('')}</div></div>` : ''}
     <div id="monthSecs"></div>
     </div>`;
   fillMonth();
@@ -1180,6 +1343,7 @@ function isJoint(arr) {
 }
 const kindText = g => g.type + (g.joint ? ' \u2022 Joint' : '') + (g.year ? ' \u2022 ' + g.year : '');
 function albumGroups(list) {
+  list = list.flatMap(s => s.extraRelease && !s._dup ? [s, { ...s, _dup: true, album: s.extraRelease.name, albumType: s.extraRelease.type, track: undefined }] : [s]);
   const m = new Map();
   list.forEach(s => { if (!m.has(s.album)) m.set(s.album, []); m.get(s.album).push(s); });
   const groups = [...m].map(([name, arr]) => {
@@ -1199,8 +1363,8 @@ function albumGroups(list) {
 // so the type guess and the album page are the same everywhere.
 function albumsFor(name) {
   const mine = artistMap.get(name) || [];
-  const names = new Set(mine.map(s => s.album));
-  return albumGroups(songs.filter(s => names.has(s.album) && (s.album !== 'Unknown Album' || s.artists.includes(name))));
+  const names = new Set(mine.flatMap(s => [s.album, s.extraRelease && s.extraRelease.name].filter(Boolean)));
+  return albumGroups(songs.filter(s => (names.has(s.album) || (s.extraRelease && names.has(s.extraRelease.name))) && (s.album !== 'Unknown Album' || s.artists.includes(name)))).filter(g => names.has(g.name));
 }
 function albumArtistNames(g) {
   const aa = albumArtistOf(g.songs);
@@ -1222,7 +1386,7 @@ function trackRowHTML(x, n, gi) {
     <div class="num"><span class="n">${n + 1}</span><span class="eq"><i></i><i></i><i></i></span></div>
     <div class="t">${esc(x.title)}</div><div class="a">${esc(x.artist)}</div>
     <div class="alb">${x.year || ''}</div><div class="alb" data-dur="${x.id}"></div>
-    <button class="act" data-act="add" title="Add to playlist">${ic('plus', 18)}</button>
+    <button class="act" data-act="add" title="Add to playlist">${ic('more', 18)}</button>
   </div>`;
 }
 function collabsOf(name) {
@@ -1239,7 +1403,8 @@ function simHTML(list) {
 }
 function viewArtist() {
   const name = view.id;
-  const all = albumsFor(name);
+  const all = albumsFor(name).sort(byDate);
+  fillAlbumMeta(all, name);
   const flat = all.flatMap(g => g.songs.filter(x => x.artists.includes(name)));
   ctx = { list: flat, sec: {}, albums: all };
   const now = Date.now();
@@ -1256,7 +1421,7 @@ function viewArtist() {
   const back = photo.cover || photo.avatar || (info && info.photo);
   const avatar = photo.avatar || (info && info.photo);
   const bioNow = artistBios[name] || (info && info.bio) || '';
-  $('content').innerHTML = `
+  $('content').innerHTML = `<div class="acard">
     <div class="ahero${photo.cover ? '' : ' soft'}" id="artHead">
       <div class="abg" id="artBg" style="background-image:${back ? `url('${back}')` : grad(name)}"></div>
       <div class="ainfo">
@@ -1273,18 +1438,12 @@ function viewArtist() {
     <div id="artBody"></div>`;
   const sim = (info && info.similar && info.similar.length) ? info.similar : collabsOf(name);
   $('artBody').innerHTML = `
+    <div class="secthead"><h2>Top songs</h2></div>
+    ${top.length ? top.map((x, i) => rowHTML(x, i, false, flat.indexOf(x), false)).join('') : '<div class="muted">Play some of their songs and your top five show up here.</div>'}
     <div class="secthead"><h2>Releases</h2><div class="chevs"><button class="chevbtn" id="relL" data-scroll="-1" title="Scroll left">${ic('chevL', 18)}</button><button class="chevbtn" id="relR" data-scroll="1" title="Scroll right">${ic('chevR', 18)}</button></div></div>
     <div class="hrow relrow" id="relRow">${all.map(albumCardHTML).join('')}</div>
-    <div class="agrid">
-      <section>
-        <div class="secthead"><h2>Top songs</h2></div>
-        ${top.length ? colHead() + top.map((x, i) => rowHTML(x, i, false, flat.indexOf(x), false)).join('') : '<div class="muted">Play some of their songs and your top five show up here.</div>'}
-      </section>
-      <section>
-        <div class="secthead"><h2>Similar artists</h2></div>
-        <div id="simList">${simHTML(sim)}</div>
-      </section>
-    </div>`;
+    <div class="secthead"><h2>Similar artists</h2></div>
+    <div id="simList">${simHTML(sim)}</div></div>`;
   hydrate($('artBody')); markActive();
   if (flat.length <= 150) computeDuration(flat, 'artDur');
   const rr = $('relRow'), cl = $('relL'), cr = $('relR');
@@ -1294,6 +1453,7 @@ function viewArtist() {
     const stillHere = () => view.name === 'artist' && view.id === name && $('artBio');
     window.api.artistInfo(name).then(r => {
       r = r || {};
+      if (r.photo) save('autoPhotos', { ...load('autoPhotos', {}), [name]: r.photo });
       if (r.bio || r.photo || (r.similar && r.similar.length)) artistInfoMem[name] = r;
       if (!stillHere()) return;
       const p = artistPhotos[name] || {}, bio = artistBios[name] || r.bio || '';
@@ -1382,6 +1542,7 @@ function computeDuration(list, elId) {
   });
 }
 function enqueueAll(list) {
+  userQueued = true;
   if (!list.length) return;
   if (!cur) { playFrom(list, 0); return; }
   queue.splice(qi + 1, 0, ...list.map(s => s.id));
@@ -1397,8 +1558,8 @@ function viewAlbum() {
   $('content').innerHTML = `
     <div class="hcard">${coverHTML(g.songs.slice(0, 4).map(x => x.id), g.name, 'hcover')}
       <div class="hinfo"><h1>${esc(g.name)}</h1>
-        <div style="font-size:18px;margin-bottom:8px">${names}</div>
-        <div class="muted" style="font-size:14.5px">${[g.year, g.type + (g.joint ? ' \u2022 Joint' : '')].filter(Boolean).join(' \u2022 ')} \u2022 ${plural(g.songs.length, 'song')} <span id="albDur"></span></div>
+        <div style="font-size:18px;margin-bottom:4px">${names}</div>
+        <div class="muted" style="font-size:14.5px">${g.year ? g.year + ' \u2022 ' : ''}<span id="albGenre"></span>${plural(g.songs.length, 'song')}${g.joint ? ' \u2022 Joint' : ''} <span id="albDur"></span></div>
         <div class="btns">
           <button class="btn" id="playAll">${ic('play', 18)} Play all</button>
           <button class="btn ghost" id="shufflePlay">${ic('shuffle', 18)} Shuffle and play</button>
@@ -1406,6 +1567,7 @@ function viewAlbum() {
         </div></div></div>
     <div class="tracks">${g.songs.map((x, i) => trackRowHTML(x, i, i)).join('')}</div>`;
   computeDuration(g.songs, 'albDur');
+  showGenre(g);
 }
 function openAlbumEditModal(g) {
   const key = rawAlbumKeyFor(g.songs[0]);
@@ -1431,7 +1593,11 @@ function openAlbumEditModal(g) {
       const patch = { name: bg.querySelector('#albName').value.trim(), type: bg.querySelector('#albType').dataset.value };
       if (isFinite(year) && year > 0) patch.year = year;
       if (newCover) patch.cover = newCover;
-      albumOverrides[key] = Object.assign({}, albumOverrides[key], patch);
+      if (g.songs.every(x => x._dup)) {
+      g.songs.forEach(x => saveOverride(x, { extra: { name: patch.name || g.name, type: patch.type } }));
+      bg.remove(); go('albums'); return;
+    }
+    albumOverrides[key] = Object.assign({}, albumOverrides[key], patch);
       save('albumOverrides', albumOverrides);
       buildLibrary(false);
       render();
@@ -1489,8 +1655,8 @@ function viewPlaylist() {
     <div class="dhead">${plCoverHTML(p, list)}
       <div><div class="kind">Playlist</div><h1>${esc(p.name)}</h1><div class="muted">${plural(list.length, 'song')}</div>
       <div class="btns">${list.length ? `<button class="btn" id="playAll">${ic('play', 18)} Play</button>` : ''}<button class="btn ghost" id="plAdd">${ic('plus', 16)} Add songs</button>${liked ? '' : `<button class="btn ghost" id="plEdit">${ic('edit', 16)} Edit</button>`}<button class="btn ghost danger" id="delPl">Delete playlist</button></div></div></div>
-    ${list.length ? colHead() + list.map((s, i) => rowHTML(s, i, true, i, false, { drag: true })).join('') : `<div class="empty">Nothing in here yet. Hit "Add songs" or tap + on any song to get it started.</div>`}
-    ${sugg.length ? `<div class="secthead" style="margin-top:40px;align-items:center"><div><h2>Suggested for this playlist</h2><div class="muted">Auto mix picked these based on what's already in here</div></div><button class="btn ghost small" id="sugRefresh">${ic('dj', 14)} Refresh</button></div>${colHead()}${sugg.map((s, i) => rowHTML(s, i, false, i, false, { act: 'sugadd', cls: 'sug' })).join('')}` : ''}`;
+    ${list.length ? list.map((s, i) => rowHTML(s, i, true, i, false, { drag: true })).join('') : `<div class="empty">Nothing in here yet. Hit "Add songs" or tap + on any song to get it started.</div>`}
+    ${sugg.length ? `<div class="secthead" style="margin-top:40px;align-items:center"><div><h2>Suggested for this playlist</h2><div class="muted">Auto mix picked these based on what's already in here</div></div><button class="btn ghost small" id="sugRefresh">${ic('dj', 14)} Refresh</button></div>${sugg.map((s, i) => rowHTML(s, i, false, i, false, { act: 'sugadd', cls: 'sug' })).join('')}` : ''}`;
 }
 function openAddSongsModal(p) {
   const bg = document.createElement('div'); bg.className = 'modalbg';
@@ -2025,6 +2191,8 @@ function setShuffle(on) {
 }
 function playFrom(list, i) {
   if (!list.length) return;
+  if (userQueued && queue.length > qi + 1) save('lostQueue', queue.slice(qi + 1).map(id => songs[id] && songs[id].path).filter(Boolean));
+  userQueued = false;
   orig = null; mixActive = false;
   const ids = list.map(s => s.id);
   if (shuffle) { orig = ids.slice(); queue = [ids[i], ...shuf(ids.filter((_, k) => k !== i))]; qi = 0; }
@@ -2084,6 +2252,7 @@ function resetPlayback() {
 /* ---------- queue helpers ---------- */
 function refreshQueueViews() { renderRight(); saveQueueState(); if (view.name === 'queue') render(); }
 function enqueue(song, next) {
+  userQueued = true;
   if (!cur) { playFrom([song], 0); return; }
   if (next) queue.splice(qi + 1, 0, song.id); else queue.push(song.id);
   toast(next ? 'Playing next' : 'Added to queue'); refreshQueueViews();
@@ -2149,14 +2318,22 @@ function updateTrackUI() {
 }
 function renderRight() {
   const s = cur; if (!s) { $('rightInner').innerHTML = ''; return; }
-  const up = queue.slice(qi + 1, qi + 7).map(id => songs[id]);
+  const up = queue.slice(qi + 1, qi + 5).map(id => songs[id]);
   $('rightInner').innerHTML = `
-    <div class="rhead"><span>Now playing</span><button class="ic" id="closeRight" title="Hide">${ic('x', 18)}</button></div>
+    <div class="rhead"><span>Now playing</span></div>
     ${coverHTML([s.id], s.album, 'big')}
     <div class="rt">${esc(s.title)}</div><div class="ra">${esc(s.artist)}</div><div class="rb">${esc(s.album)}</div>
     ${up.length ? `<div class="rsec"><span>Up next</span><a id="openQ">Open queue</a></div>` + up.map((u, k) => `<div class="upn" data-qi="${qi + 1 + k}">${coverHTML([u.id], u.album)}<div><div class="t">${esc(u.title)}</div><div class="a">${esc(u.artist)}</div></div></div>`).join('') : ''}`;
-  paintNow($('rightInner'));
+    paintNow($('rightInner'));
+  fitRight();
 }
+// drop "Up next" rows that don't fit, so the panel never needs to scroll
+function fitRight() {
+  const box = $('rightInner'), rows = [...box.querySelectorAll('.upn')];
+  rows.forEach(r => r.hidden = false);
+  for (let i = rows.length - 1; i >= 0 && box.scrollHeight > box.clientHeight; i--) rows[i].hidden = true;
+}
+window.addEventListener('resize', fitRight);
 function markActive() { document.querySelectorAll('.row').forEach(r => r.classList.toggle('active', !!cur && +r.dataset.id === cur.id)); }
 let playIconState = null;
 function setPlayIcon() {
@@ -2213,12 +2390,22 @@ function openEditModal(song) {
       <input id="editArtist" placeholder="Artist" value="${esc(song.artist)}">
       <input id="editAlbum" placeholder="Album" value="${esc(song.album)}">
       <input id="editYear" placeholder="Year" value="${song.year || ''}" maxlength="4">
+      <div class="sd" style="margin-top:6px">Also released as (keeps it on its album and adds it to another release):</div>
+      <div style="display:flex;gap:8px"><input id="editExtra" style="flex:1" placeholder="e.g. TEA (single) or another EP" value="${esc((song.extraRelease || {}).name || '')}">
+        <select id="editExtraType">${['Single', 'EP', 'Album'].map(t => `<option${(song.extraRelease || {}).type === t ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div id="editParentBox" style="display:none"><div class="sd" style="margin:6px 0">The album it belongs to:</div><input id="editParent" placeholder="Album" value="${esc(song.album)}"></div>
     </div>
     <div class="sd" style="margin-top:12px">This only changes how it looks in here. The actual file on your laptop stays exactly how it was.</div>
     <div class="btns"><button class="btn ghost" id="editNo">Cancel</button><button class="btn" id="editYes">Save</button></div></div>`;
   document.body.appendChild(bg);
   let newCover = null;
   const covEl = bg.querySelector('#editCov');
+  const pBox = bg.querySelector('#editParentBox'), pIn = bg.querySelector('#editParent'), aIn = bg.querySelector('#editAlbum');
+  const showParent = () => { pBox.style.display = bg.querySelector('#editExtra').value.trim() && bg.querySelector('#editExtraType').value !== 'Album' ? 'block' : 'none'; };
+  ['#editExtra', '#editExtraType'].forEach(q => bg.querySelector(q).addEventListener('input', showParent));
+  pIn.oninput = () => { aIn.value = pIn.value; };
+  aIn.addEventListener('input', () => { pIn.value = aIn.value; });
+  showParent();
   (async () => { const u = song.coverOverride || await getCover(song.path); if (u && bg.isConnected) covEl.style.backgroundImage = `url("${u}")`; })();
   bg.querySelector('#editCovBtn').onclick = async () => {
     const url = await window.api.pickImage();
@@ -2234,6 +2421,8 @@ function openEditModal(song) {
         year: isFinite(year) && year > 0 ? year : null
       };
       if (newCover) patch.cover = newCover;
+      const ex = bg.querySelector('#editExtra').value.trim();
+      patch.extra = ex ? { name: ex, type: bg.querySelector('#editExtraType').value } : null;
       saveOverride(song, patch);
     }
     bg.remove();
@@ -2430,6 +2619,126 @@ document.body.classList.add('paused');
 master = load('vol', 0.8); applyVol(0); applyVol(1);
 $('vol').value = master; setP($('vol')); setP($('seek')); syncMute(); setPlayIcon();
 window.api.loadSaved().then(setLibrary);
+
+/* ---------- v0.7.1 ---------- */
+let userQueued = false;
+const lostSongs = () => load('lostQueue', []).map(p => byPath.get(p)).filter(Boolean);
+function lostCard() {
+  const l = lostSongs(); if (!l.length) return '';
+  return `<div class="card" id="lostQ">${coverHTML(l.slice(0, 4).map(s => s.id), 'Your queue')}<div class="ct">Your last queue</div><div class="cs">${plural(l.length, 'song')}</div></div>`;
+}
+const metaKey = (g, a) => ((a || g.songs[0].artists[0]) + '|' + g.name).toLowerCase();
+const byDate = (a, b) => {
+  const m = load('albumMeta', {}), d = g => (Object.entries(m).find(([k]) => k.endsWith('|' + g.name.toLowerCase())) || [0, {}])[1].date || (g.year ? g.year + '-01-01' : '');
+  return d(b).localeCompare(d(a));
+};
+async function albumMeta(g, artist) {
+  const k = metaKey(g, artist), m = load('albumMeta', {});
+  if (m[k] && m[k].looked) return m[k];
+  const r = await window.api.albumInfo(artist || g.songs[0].artists[0], g.name).catch(() => null);
+  if (!r) return m[k] || {};
+  const all = load('albumMeta', {}), old = all[k] || {};
+  all[k] = { date: old.manual ? old.date : r.date, genre: r.genre, manual: old.manual, looked: true };
+  save('albumMeta', all); return all[k];
+}
+async function showGenre(g) {
+  const tag = (g.songs.find(s => s.genre) || {}).genre, el = $('albGenre'); if (!el) return;
+  el.textContent = tag ? tag + ' \u2022 ' : '';
+  const m = await albumMeta(g);
+  if (el.isConnected && m.genre) el.textContent = m.genre + ' \u2022 ';
+}
+async function fillAlbumMeta(list, name) {
+  const m = load('albumMeta', {}), todo = list.filter(g => !(m[metaKey(g, name)] || {}).looked).slice(0, 15);
+  let got = false;
+  for (const g of todo) if ((await albumMeta(g, name)).looked) got = true;
+  if (got && view.name === 'artist' && view.id === name) render();
+}
+// release date box inside "Edit album info"
+const baseAlbumEdit = openAlbumEditModal;
+openAlbumEditModal = function (g) {
+  baseAlbumEdit(g);
+  const box = [...document.querySelectorAll('.modalbg .modal')].pop(); if (!box) return;
+  const k = metaKey(g), cur = load('albumMeta', {})[k] || {};
+  box.querySelector('.btns').insertAdjacentHTML('beforebegin', `<label class="muted" style="display:block;margin:10px 0">Release date <input type="date" class="reldate" value="${cur.date || ''}"></label>`);
+  box.querySelector('.reldate').onchange = e => { const all = load('albumMeta', {}); all[k] = { ...all[k], date: e.target.value, manual: !!e.target.value }; save('albumMeta', all); };
+};
+// Songs and albums: click plays, double-click queues, press and hold plays next
+let clickWait = null, holdWait = null, held = false;
+const pickRow = e => ['songs', 'album'].includes(view.name) && !e.target.closest('button, a, [data-artist]') && e.target.closest('.row[data-id]');
+$('content').addEventListener('pointerdown', e => {
+  const row = e.button === 0 && pickRow(e); held = false; if (!row) return;
+  holdWait = setTimeout(() => { held = true; enqueue(songs[+row.dataset.id], true); }, 1000);
+});
+['pointerup', 'pointercancel', 'pointerleave', 'dragstart'].forEach(n => $('content').addEventListener(n, () => clearTimeout(holdWait)));
+$('content').addEventListener('click', e => {
+  if (e.target.closest('#lostQ')) { e.stopPropagation(); const l = lostSongs(); save('lostQueue', []); playFrom(l, 0); go('queue'); return; }
+  const arrow = e.target.closest('.harrow');
+  if (arrow) { e.stopPropagation(); const r = arrow.parentNode.querySelector('.hrow'); r.scrollBy({ left: +arrow.dataset.d * r.clientWidth * .8, behavior: 'smooth' }); return; }
+  const row = pickRow(e); if (!row || e.passed) return;
+  e.stopPropagation(); clearTimeout(clickWait);
+  if (held) { held = false; return; }
+  if (e.detail === 2) { enqueue(songs[+row.dataset.id]); return; }
+  const t = e.target;
+  clickWait = setTimeout(() => { const ev = new MouseEvent('click', { bubbles: true }); ev.passed = true; (t.isConnected ? t : row).dispatchEvent(ev); }, 250);
+}, true);
+// Home rows: side arrows instead of the thin scrollbar
+function fadeRow(r, box) {
+  if (r.dataset.fade) return; r.dataset.fade = 1;
+  const up = () => { box.classList.toggle('canL', r.scrollLeft > 4); box.classList.toggle('canR', r.scrollLeft + r.clientWidth < r.scrollWidth - 4); };
+  r.addEventListener('scroll', up); new ResizeObserver(up).observe(r);
+}
+function arrowRows() {
+  const rel = $('relRow'); if (rel) fadeRow(rel, rel);
+  document.querySelectorAll('.homebox .hrow').forEach(r => {
+    if (r.parentNode.classList.contains('hwrap')) return;
+    const w = document.createElement('div'); w.className = 'hwrap'; r.before(w); w.append(r);
+    w.insertAdjacentHTML('beforeend', `<button class="harrow l" data-d="-1">${ic('chevL', 20)}</button><button class="harrow r" data-d="1">${ic('chevR', 20)}</button>`);
+    const up = () => { w.classList.toggle('canL', r.scrollLeft > 4); w.classList.toggle('canR', r.scrollLeft + r.clientWidth < r.scrollWidth - 4); };
+    r.addEventListener('scroll', up); new ResizeObserver(up).observe(r);
+  });
+}
+new MutationObserver(arrowRows).observe($('content'), { childList: true, subtree: true });
+
+// long album titles shrink to stay on one line
+function fitTitle() {
+  const t = document.querySelector('.hcard h1'); if (!t) return;
+  t.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(t).fontSize);
+  while ((t.scrollWidth > t.clientWidth || t.scrollHeight > t.clientHeight) && size > 22) t.style.fontSize = --size + 'px';
+}
+new MutationObserver(fitTitle).observe($('content'), { childList: true });
+new ResizeObserver(fitTitle).observe($('content'));
+document.fonts.ready.then(fitTitle);
+
+// wrap each page (except Home) in one card
+function wrapPage() {
+  const c = $('content');
+  if (c.classList.contains('ishome') || c.querySelector(':scope > .acard') || !c.firstChild) return;
+  const card = document.createElement('div'); card.className = 'acard';
+  card.append(...c.childNodes); c.append(card);
+}
+new MutationObserver(wrapPage).observe($('content'), { childList: true });
+wrapPage();
+</script>
+<div class="winbtns">
+  <button data-w="min" title="Minimise"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+  <button data-w="max" title="Maximise"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1.5"/></svg></button>
+  <button data-w="close" title="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3L3 9"/></svg></button>
+</div>
+<script>document.querySelector('.winbtns').onclick = e => { const b = e.target.closest('button'); if (b) window.api.winCtl(b.dataset.w); };</script>
+<script>
+(function () {
+  let shown = new Set(), at = null;
+  function check() {
+    const { x, y } = at, next = new Set(); at = null;
+    for (const dx of [-40, 0, 40]) for (let el = document.elementFromPoint(x + dx, y); el; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY) && Math.abs(x - el.getBoundingClientRect().right) < 48) next.add(el);
+    }
+    shown.forEach(el => next.has(el) || el.classList.remove('sbnear'));
+    next.forEach(el => el.classList.add('sbnear')); shown = next;
+  }
+  document.addEventListener('mousemove', e => { if (!at) requestAnimationFrame(check); at = { x: e.clientX, y: e.clientY }; });
+})();
 </script>
 </body>
 </html>
